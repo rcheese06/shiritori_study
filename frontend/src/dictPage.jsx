@@ -1,4 +1,5 @@
 import DictSearch from './dictSearchArea.jsx'
+import AddToDecks from './dictEntryAddToDeckButton.jsx';
 import './dictPage.css';
 
 export default function DictPage() {
@@ -8,7 +9,11 @@ export default function DictPage() {
                 <h1>Dictionary</h1>
             </header>        
             {/* search bar and search results */}
-            <DictSearch showModal={true}/>
+            <DictSearch
+                renderAction={({ word, type }) => (
+                    <AddToDecks word={word} type={type} />
+                )}
+            />
             {/* add word to deck modal */}
             {/*modalEntry && <AddToDecksModal
             

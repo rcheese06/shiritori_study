@@ -1,7 +1,6 @@
-import AddToDeck from './dictionaryEntryAddToDeck.jsx';
 import './dictPage.css';
 
-export default function KanjiEntry({ kanji, on = [], kun = [], stroke, meanings = [], showModal }) {
+export default function KanjiEntry({ kanji, on = [], kun = [], stroke, meanings = [], renderAction }) {
     return (
         <div className="dict-entry">
             <div className="dict-heading">
@@ -13,7 +12,7 @@ export default function KanjiEntry({ kanji, on = [], kun = [], stroke, meanings 
                         <p className="dict-reading">Strokes: {stroke}</p>
                     </div>
                 </div>
-                <AddToDeck word={kanji} type='kanji' modal={showModal ? false : undefined} />
+                {renderAction?.({ word: kanji, type: 'kanji' })}
             </div>
             
             

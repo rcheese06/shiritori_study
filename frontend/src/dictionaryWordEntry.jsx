@@ -1,7 +1,6 @@
-import AddToDeck from './dictionaryEntryAddToDeck.jsx';
 import './dictPage.css';
 
-export default function WordEntry({ word, reading, senses = [], showModal }) {
+export default function WordEntry({ word, reading, senses = [], renderAction }) {
     return (
         <div className="dict-entry">
             <div className="dict-heading">
@@ -9,7 +8,7 @@ export default function WordEntry({ word, reading, senses = [], showModal }) {
                     <h4 className="dict-word">{word}</h4>
                     <p className="dict-reading">{reading?.length ? reading: 'None'}</p>
                 </div>
-                <AddToDeck word={word} type='vocab' modal={showModal ? false : undefined} />
+                {renderAction?.({ word, type: 'vocab' })}
             </div>
             
             <ol className="dict-sense">

@@ -1,15 +1,13 @@
 import { useState } from 'react';
-import { useCurrentDeck, useDecks } from './hooks/useDecks.js';
+import { useDecks } from './hooks/useDecks.js';
 import './dictPage.css';
 
-export default function AddToDeck({ word, type, modal }) {
+export default function AddToDecks({ word, type, modal }) {
     const { decks, loading, error, addWord } = useDecks();
-    const {deck} = useCurrentDeck();
     const [isModalOpen, setIsModalOpen] = useState(modal);
     const [selectedDeckIds, setSelectedDeckIds] = useState([]);
     const [isSaving, setIsSaving] = useState(false);
     const [saveError, setSaveError] = useState('');
-    const [isAdded, setIsAdded] = useState(false);
 
     function toggleDeck(deckId) {
         setSelectedDeckIds((current) => (
@@ -46,49 +44,19 @@ export default function AddToDeck({ word, type, modal }) {
         setIsSaving(false);
     }
 
-    async function addWordToDeck() {
-        try{
-            await addWord(deck.id, word);
-            console.log(`added ${word} to deck ${deck.id}`);
-            return true;
-        } catch (err) {
-            setSaveError(err.message);
-            return false;
-        }
-    }
-
     return (
         <div className="add-to-deck">
-            {/* modal does not exist (add terms to deck page) */}
-            {isModalOpen == undefined && (
-                <button
-                    type="button"
-                    className="add-words-button primary-button"
-                    disabled={!deck || isAdded}
-                    onClick={async () => {
-                        setSaveError('');
-                        console.log(word);
-                        const ok = await addWordToDeck();
-                        if (ok) setIsAdded(true);
-                    }}
-                >
-                    {isAdded ? '✓' : '+'}
-                </button>
-            )}
+            <button
+                type="button"
+                className="add-words-button primary-button"
+                onClick={() => {
+                    setSaveError('');
+                    setIsModalOpen(true);
+                }}
+            >
+                +
+            </button>
 
-            {/* modal exists (dict page) */}
-            {isModalOpen == false && (
-                <button
-                    type="button"
-                    className="add-words-button primary-button"
-                    onClick={() => {
-                        setSaveError('');
-                        setIsModalOpen(true);
-                    }}
-                >
-                    +
-                </button>
-            )}
             {isModalOpen && (
             <div>
                 <div className="modal-bg" onClick={() => setIsModalOpen(false)}></div>

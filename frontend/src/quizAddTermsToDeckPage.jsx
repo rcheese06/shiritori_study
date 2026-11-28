@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDecks, useCurrentDeck } from './hooks/useDecks';
 import DictSearch from "./dictSearchArea.jsx"
+import AddToCurrentDeck from './quizDeckAddToDeckButton.jsx';
 import './studyPage.css';
 import './dictPage.css';
 
@@ -41,15 +42,20 @@ export default function EditDeck() {
                     <p>{deck.length} {deck.length === 1 ? 'term' : 'terms'} added</p>
                 </div>
                 <div className="button-pair">
-                    <button className="primary-button" type="submit">Save Changes</button>
-                    <button className="secondary-button" type="reset">Discard Changes</button>
+                    {/*<button className="primary-button" type="submit">Save Changes</button>
+                    <button className="secondary-button" type="reset">Discard Changes</button>*/}
                 </div>
             </div>
 
             {/* buttom half of page */}
             <div className="edit-contents">
                 {/* add new terms */}
-                <DictSearch fixedWordType={deck.type}/>
+                <DictSearch
+                    fixedWordType={deck.type}
+                    renderAction={({ word }) => (
+                        <AddToCurrentDeck word={word} />
+                    )}
+                />
                
                 {/* list of existing terms */}
                 <div className="edit-added-terms">

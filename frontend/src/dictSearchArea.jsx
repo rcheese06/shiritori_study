@@ -16,7 +16,7 @@ const errorMessages = {
     },
 };
 
-export default function DictSearch({fixedWordType, showModal}) {
+export default function DictSearch({fixedWordType, renderAction}) {
     console.log(!fixedWordType);
     //selected type is a kind of word type
     const [selectedType, setSelectedType] = useState('vocab');
@@ -91,7 +91,7 @@ export default function DictSearch({fixedWordType, showModal}) {
                             word={entry.expression}
                             reading={entry.reading}
                             senses={entry.senses}
-                            showModal={showModal}
+                            renderAction={renderAction}
                         />
                         ) : (
                         <KanjiEntry
@@ -101,7 +101,7 @@ export default function DictSearch({fixedWordType, showModal}) {
                             kun={entry.kun}
                             stroke={entry.stroke}
                             meanings={entry.meanings}
-                            showModal={showModal}
+                            renderAction={renderAction}
                         />
                     )}
                     </div>
