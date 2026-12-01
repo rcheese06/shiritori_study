@@ -4,7 +4,7 @@ import DictPage from './dictPage.jsx';
 //import DeckStudyPage from './'; //here
 import EditDeck from './quizAddTermsToDeckPage.jsx';
 import QuizDecksSettings from './quizDeckSettingsPage.jsx';
-import StudyPage from './studyPage.jsx';
+import deckPage from './deckPage.jsx';
 import { Routes, Route, Navigate, NavLink } from 'react-router-dom';
 import { DecksProvider } from './context/DecksContext';
 
@@ -15,7 +15,7 @@ function App() {
         <div className="app-content">
           <Routes>
             <Route path="/" element={<Navigate to="/study" replace />} />
-            <Route path="/study" element={<StudyPage />} />
+            <Route path="/study" element={<deckPage />} />
             {/*<Route path="/study/:deckId" element={<DeckStudyPage />} />*/} {/*quizCard + quizAnswer (create this)*/}
             <Route path="/study/:deckId/add-terms" element={<EditDeck />} /> 
             <Route path="/study/:deckId/settings" element={<QuizDecksSettings />} />

@@ -6,7 +6,7 @@ import DictSearch from "./dictSearchArea.jsx"
 import AddToCurrentDeck from './deckAddToDeckButton.jsx';
 import KanjiEntry from './dictionaryKanjiEntry.jsx';
 import WordEntry from './dictionaryWordEntry.jsx';
-import './studyPage.css';
+import './deckPage.css';
 import './dictPage.css';
 
 export default function EditDeck() {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './studyPage.css';
+import './deckPage.css';
 
 export default function CreateDeck({onSubmit, onClose}) {
     const [name, setName] = useState('');

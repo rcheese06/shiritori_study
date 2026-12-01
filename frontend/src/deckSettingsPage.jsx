@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDecks, useCurrentDeck } from './hooks/useDecks.js';
-import './studyPage.css';
+import './deckPage.css';
 
 export default function QuizDecksSettings() {
     const {deck, loading, error } = useCurrentDeck();

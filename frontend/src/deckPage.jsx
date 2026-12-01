@@ -1,7 +1,7 @@
-import QuizDecks from './quizDeckList.jsx';
-import './studyPage.css';
+import QuizDecks from './deckList.jsx';
+import './deckPage.css';
 
-function StudyPage() {
+function deckPage() {
     return (
         <main className="quiz-page">
             <header className="page-header">
@@ -12,4 +12,4 @@ function StudyPage() {
     );
 }
 
-export default StudyPage;
+export default deckPage;

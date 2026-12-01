@@ -1,5 +1,5 @@
 import {useNavigate} from 'react-router-dom';
-import './studyPage.css';
+import './deckPage.css';
 
 export default function DeckCard({ deck }) {
     const navigate = useNavigate();

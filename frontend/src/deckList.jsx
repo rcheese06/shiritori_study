@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDecks } from './hooks/useDecks';
 import CreateDeck from './deckCreateDeckModal';
 import DeckCard from './deckCard';
-import './studyPage.css';
+import './deckPage.css';
 
 export default function QuizDecks() {
     const { decks, loading, error, addDeck } = useDecks();
