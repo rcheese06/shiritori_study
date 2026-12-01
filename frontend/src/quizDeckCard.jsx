@@ -4,6 +4,11 @@ import './studyPage.css';
 export default function DeckCard({ deck }) {
     const navigate = useNavigate();
 
+    async function getDeckInfo() {
+        const deckInfo = await getDeck(deck.id);
+        return deckInfo;
+    }
+
     function onStudy() {
         navigate(`/study/${deck.id}`);
     }
@@ -19,7 +24,7 @@ export default function DeckCard({ deck }) {
             <div className="deck-info">
                 <h5>{deck.name}</h5>
                 <span className="deck-term-numbers">
-                    {/*deck.length ?? deck.terms?.length ?? 0*/} cards in deck
+                    {deck.term_count} cards in deck
                 </span>
             </div>
             <div className="deck-buttons">

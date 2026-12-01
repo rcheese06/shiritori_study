@@ -61,7 +61,15 @@ def create_deck(deck: DeckCreateInput):
 @router.get("/deck")
 def list_decks():
     with closing(connect_db()) as con:
-        rows = con.execute("SELECT id, name, type FROM decks ORDER BY id").fetchall()
+        rows = con.execute(
+            """
+            SELECT d.id, d.name, d.type, COUNT(w.id) AS term_count
+            FROM decks d
+            LEFT JOIN deck_words w ON w.deck_id = d.id
+            GROUP BY d.id
+            ORDER BY d.id
+            """
+        ).fetchall()
         return [dict(row) for row in rows]
 
 @router.get("/deck/{deck_id}")
