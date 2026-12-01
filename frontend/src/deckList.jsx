@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDecks } from './hooks/useDecks';
-import CreateDeck from './quizCreateDeck';
-import DeckCard from './quizDeckCard';
+import CreateDeck from './deckCreateDeckModal';
+import DeckCard from './deckCard';
 import './studyPage.css';
 
 export default function QuizDecks() {

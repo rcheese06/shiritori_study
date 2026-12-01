@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDecks, useCurrentDeck } from './hooks/useDecks';
 import { searchDictionary } from './services/dictAPI.js';
 import DictSearch from "./dictSearchArea.jsx"
-import AddToCurrentDeck from './quizDeckAddToDeckButton.jsx';
+import AddToCurrentDeck from './deckAddToDeckButton.jsx';
 import KanjiEntry from './dictionaryKanjiEntry.jsx';
 import WordEntry from './dictionaryWordEntry.jsx';
 import './studyPage.css';
