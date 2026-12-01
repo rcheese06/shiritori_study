@@ -203,7 +203,7 @@ def delete_deck(deck_id: int):
 
         with con:
             con.execute(
-                "DELETE FROM deck WHERE deck_id = ?",
-                (deck_id,),
+                
+                "DELETE FROM decks WHERE id = ?",(deck_id,),
             )
-    return {"deck_id": deck_id,}
+    return {"deck_id": deck_id}

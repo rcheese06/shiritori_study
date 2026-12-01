@@ -40,7 +40,8 @@ export default function QuizDecksSettings() {
 
     async function removeDeck() {
         try {
-            await deleteDeck(deck.id, word);
+            await deleteDeck(deck.id);
+            navigate(`/study`);
             console.log(`deleted deck ${deck.id}`);
             return true;
         } catch (err) {

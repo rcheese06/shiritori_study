@@ -51,7 +51,10 @@ export async function deleteDeck(id) {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
     });
-    if (!res.ok) throw new Error(`Failed to delete deck (${res.status}).`);
+    if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(`Failed to delete deck (${res.status}: ${body.detail ?? res.statusText}`);
+    }
     return res.json();
 }
 
