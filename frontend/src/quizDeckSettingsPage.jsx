@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDecks, useCurrentDeck } from './hooks/useDecks.js';
 import './studyPage.css';
@@ -17,6 +17,11 @@ export default function QuizDecksSettings() {
         { name: 'meaningToJapanese', key: 'meaning_to_jp', label: 'Meaning to Japanese' },
     ];
     const [options, setOptions] = useState(() => settingsToOptions(deck.question_settings));
+    useEffect(() => {
+        if (deck?.question_settings) {
+            setOptions(settingsToOptions(deck.question_settings));
+        }
+    }, [deck?.question_settings]);
 
     if (loading) return <p>Loading…</p>;
     if (error) return <p>Couldn't load your deck.</p>;
