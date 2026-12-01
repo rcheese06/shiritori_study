@@ -21,9 +21,9 @@ class QuestionSettingsInput(BaseModel):
     meaning_to_jp: Optional[bool] = None
 
 class DeckEditInput(BaseModel):
-    name: Optional[str] = Field(min_length=1, max_length=100)
-    question_settings: Optional[QuestionSettingsInput]
-    session_size: Optional[int] = Field(default=20, min_length=5, max_length=200)
+    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
+    question_settings: Optional[QuestionSettingsInput] = None
+    session_size: Optional[int] = Field(default=None, ge=5, le=200)
 
 class WordInput(BaseModel):
     word: str
@@ -112,7 +112,8 @@ def edit_deck(deck_id: int, item: DeckEditInput):
                 raise HTTPException(status_code=400, detail="Deck name cannot be empty")
 
         #update question settings
-        settings = {**DEFAULT_QUESTION_SETTINGS, **json.loads(stored_settings)}
+        settings = {**DEFAULT_QUESTION_SETTINGS, **json.loads(stored_settings or "{}")}
+        print(settings)
         if item.question_settings is not None:
             settings.update(item.question_settings.model_dump(exclude_none=True))
             if not any(settings.values()):

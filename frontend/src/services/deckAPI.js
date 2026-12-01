@@ -32,12 +32,17 @@ export async function getDeck(id) {
 }
 
 export async function editDeck(id, changes) {
+    const payload = JSON.stringify(changes);
+    console.log("sending:", payload);
     const res = await fetch(`${BASE}/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({changes}), //new name, question settings and size are all in one json
+        body: JSON.stringify(changes), //new name, question settings and size are all in one json
     });
-    if (!res.ok) throw new Error(`Failed to edit deck (${res.status}).`);
+    if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(`Failed to edit deck (${res.status}: ${body.detail ?? res.statusText}`);
+    }
     return res.json();
 }
 
