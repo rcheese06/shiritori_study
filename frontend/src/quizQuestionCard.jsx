@@ -1,7 +1,7 @@
 import {buildOptions} from './utils/quizOptions';
 import './quizPage.css'
 
-export default function QuestionCard(word) {
+export default function QuestionCard({word, options, onSelect}) {
 
     function TypeOption(answer) { //type your own answer
         const handleAnswerSubmit = (event) => {
@@ -36,7 +36,10 @@ export default function QuestionCard(word) {
 
     return (
         <div className="question-card">
-
+            <h3>{word}</h3>
+            <div>
+                {options}
+            </div>
         </div>
     )
 }

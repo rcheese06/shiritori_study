@@ -1,9 +1,9 @@
 import { useReducer, useCallback } from "react";
-import {createSession, reducer } from './utils/quizReducer'
+import { createSession, reducer } from '../utils/quizReducer'
 
 export function useQuizSession(words) {
     const [state, dispatch] = useReducer(reducer, null, () =>
-        createSession(words, pool)
+        createSession(words)
     );
 
     const { cards, index, phase, selected, results, status } = state;

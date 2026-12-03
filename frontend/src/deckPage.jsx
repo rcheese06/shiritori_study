@@ -1,7 +1,7 @@
 import QuizDecks from './deckList.jsx';
 import './deckPage.css';
 
-function DeckPage() {
+export default function DeckPage() {
     return (
         <main className="deck-page">
             <header className="page-header">
@@ -11,5 +11,3 @@ function DeckPage() {
         </main>
     );
 }
-
-export default DeckPage;

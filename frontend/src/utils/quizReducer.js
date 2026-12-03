@@ -1,6 +1,6 @@
 import {shuffler, buildOptions} from './quizOptions'
 
-export function createSession(words, pool) {
+export function createSession(words, pool = words) {
     const shuffled = shuffler(words);
     return {
         pool,
