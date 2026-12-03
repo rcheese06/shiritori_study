@@ -1,56 +1,19 @@
-import {buildOptions} from './utils/quiz';
+import useQuizSession from './hooks/useQuizSession'
+import QuestionCard from './quizQuestionCard';
+import AnswerCard from './quizAnswerCard';
+import './quizPage.css'
 
-export default function QuizCard({word, answer}) {
-
-    const options = buildOptions(answer);
+export default function QuizCard({words}) {
+    const quiz = useQuizSession(words);
+    //do state switching here
+    
     return (
         <div className="quiz-card">
-            <h3>{word}</h3>
-            <div className="options">
-                //randomly display either MCQ or type your own answer
-                {Math.random() > 0.5 ? <MCQOptions answer={answer} /> : <TypeOption answer={answer} />}
-            </div>
+            {phase === "question" ? (
+                <QuestionCard term={word.term} options={word.options} onSelect={onSelect} />
+            ) : (
+                <AnswerCard word={word} selected={selected} isCorrect={isCorrect} />
+            )}
         </div>
     );
 }
-
-export default function TypeOption(answer) { //type your own answer
-    const handleAnswerSubmit = (event) => {
-        event.preventDefault();
-        const userAnswer = event.target.elements.answerInput.value;
-        if (userAnswer === answer) {
-            AnswerCard(true); //answercard opens a new page
-        } else {
-            AnswerCard(false); 
-        }
-    }
-    return (
-        <form onSubmit={handleAnswerSubmit}>
-            <input type="text" name="answerInput" />
-            <button type="submit">Submit</button>
-        </form>
-    );
-}
-
-export default function MCQOptions(answer) { //pick your answer
-    const options = buildOptions(answer);
-    return (
-        <div className="mcq-options">
-            {options.map((option, index) => (
-            <button key={index} onClick={() => handleAnswerClick(option)}>
-                {option}
-            </button>
-            ))}
-        </div>
-    );
-}
-
-export default function AnswerCard(isCorrect) {
-    return (
-        <div className="answer-card">
-            //layout gonna look like the dictionary entry
-        </div>
-    );
-}
-
-
