@@ -1,7 +1,7 @@
-import {shuffler, buildOptions} from './quizOptions'
+import {shuffle, buildOptions} from './quizOptions'
 
 export function createSession(words, pool = words) {
-    const shuffled = shuffler(words);
+    const shuffled = shuffle(words);
     return {
         pool,
         cards: shuffled.map((w) => ({ ...w, options: buildOptions(w, pool) })), //question cards

@@ -14,20 +14,18 @@ export function useQuizSession(words) {
     const position = status === "finished" ? total : index + 1;
     const score = Object.values(results).filter(Boolean).length;
     const missedCards = cards.filter((c) => results[c.id] === false);
-
-
+    
     const submit = useCallback(
         (choice) => dispatch({ type: "submit", choice }), 
         []
     );
     const next = useCallback(() => dispatch({ type: "next" }), []);
     const restart = useCallback(
-        () => dispatch({ type: "restart", words, shuffle }),
-        [words, shuffle]
+        () => dispatch({ type: "restart", words }),
+        [words]
     );
     const retryMissed = useCallback(
-        () => dispatch({ type: "retryMissed", shuffle }),
-        [shuffle]
+        () => dispatch({ type: "retryMissed" }),
     );
 
     return {

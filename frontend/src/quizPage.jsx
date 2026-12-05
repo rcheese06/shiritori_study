@@ -8,7 +8,7 @@ export default function QuizPage() {
     if (error) return <p>Couldn't load your deck.</p>;
     if (!deck) return <p>Deck not found.</p>;
     
-    const terms = deck.terms;
+    const terms = deck.terms ?? [];
 
-    return <Quiz key={deck.id} terms={deck.terms} />;
+    return <Quiz key={deck.id} terms={terms} />;
 }

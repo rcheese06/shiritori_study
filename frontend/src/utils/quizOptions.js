@@ -1,4 +1,4 @@
-export function shuffler(array) { //randomise cards, and options within cards
+export function shuffle(array) { //randomise cards, and options within cards
     const copy = [...array];
     for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -7,15 +7,13 @@ export function shuffler(array) { //randomise cards, and options within cards
     return copy;
 }
 
-export function buildOptions(answer, pool) { //create multiple options for MCQ
+export function buildOptions(answer, pool, field, count = 4) { //create multiple options for MCQ
+    const correct = answer[field];
+    //field can be reading or meaning
     //pool contains words from same JLPT level (TO-DO)
     //mix in 3 random words from pool
-    const options = [answer];
-    while (options.length < 4) {
-        const randomWord = pool[Math.floor(Math.random() * pool.length)];
-        if (!options.includes(randomWord)) {
-            options.push(randomWord);
-        }
-    }
-    return shuffler(options);
+    const options = shuffle(
+    [...new Set(pool.map((w) => w[field]))].filter((value) => value !== correct && value != null)
+  ).slice(0, count - 1);
+  return shuffle([correct, ...options]);
 }

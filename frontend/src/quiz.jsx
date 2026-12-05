@@ -1,5 +1,7 @@
 import QuizCard from './quizCard.jsx';
 import { useQuizSession } from './hooks/useQuizSession'
+import QuizResults from './quizResultsPage.jsx'
+import ProgressBar from './quizProgressBar.jsx';
 import './quizPage.css';
 
 export default function Quiz({ terms }) {
@@ -11,7 +13,7 @@ export default function Quiz({ terms }) {
 
     return (
         <main className="quiz-page">
-            <QuizProgress /> {/* TO-DO */}
+            <ProgressBar /> {/* TO-DO */}
 
             <QuizCard 
                 word={quiz.currentCard}
@@ -20,7 +22,7 @@ export default function Quiz({ terms }) {
                 isCorrect={quiz.isCorrect}
                 onSelect={quiz.submit}
             />
-            {phase === "answer" && <button onClick={quiz.next}>Next</button>}
+            {quiz.phase === "answer" && <button onClick={quiz.next}>Next</button>}
 
         </main>
     );
