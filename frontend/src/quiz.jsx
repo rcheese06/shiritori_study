@@ -1,7 +1,7 @@
 import QuizCard from './quizCard.jsx';
 import { useQuizSession } from './hooks/useQuizSession'
 import QuizResults from './quizResultsPage.jsx'
-import ProgressBar from './quizProgressBar.jsx';
+import QuizProgress from './quizProgress.jsx';
 import './quizPage.css';
 
 export default function Quiz({ terms }) {
@@ -9,11 +9,21 @@ export default function Quiz({ terms }) {
     console.log(quiz);
 
     if (quiz.isEmpty) return <p>Add some words to this deck first.</p>;
-    if (quiz.status === "finished") return <QuizResults {...quiz} />; //TO-DO
-
+    if (quiz.status === "finished") {
+        return <QuizResults
+                    score={quiz.score}
+                    total={quiz.total}
+                    missedCards={quiz.missedCards}
+                    onRestart={quiz.restart}
+                />; 
+    }
+    
     return (
         <main className="quiz-page">
-            <ProgressBar /> {/* TO-DO */}
+            <QuizProgress 
+                position={quiz.position}
+                total={quiz.total}
+            /> 
 
             <QuizCard 
                 word={quiz.currentCard}
