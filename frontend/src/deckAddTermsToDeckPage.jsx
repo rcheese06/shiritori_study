@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useDecks, useCurrentDeck } from './hooks/useDecks';
-import TermDetails from './components/TermDetails'
+import { useDecks, useCurrentDeck } from './hooks/useDecks.js';
+import TermDetails from './TermDetails.jsx'
 import DictSearch from "./dictSearchArea.jsx"
 import AddToCurrentDeck from './deckAddToDeckButton.jsx';
 import './deckPage.css';
