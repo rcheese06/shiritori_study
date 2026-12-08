@@ -1,15 +1,39 @@
 import {shuffle, buildOptions} from './quizOptions'
+import {QUESTION_TYPES} from './questionTypes'
 
-export function createSession(words, pool = words) {
-    const shuffled = shuffle(words);
+export function createSession(words, settings, pool = words) {
+    const shuffled = shuffle(words)
+        .map((w) => {
+        const usable = settings.filter((t) => {
+            const { promptField, answerField } = QUESTION_TYPES[t];
+            return w[promptField] != null && w[answerField] != null;
+        });
+        console.log("word:", w);
+        console.log("usable types:", usable);
+        if (usable.length === 0) return null;
+
+        const typeKey = usable[Math.floor(Math.random() * usable.length)];
+        const { promptField, answerField } = QUESTION_TYPES[typeKey];
+
+        return {
+            ...w,
+            typeKey,
+            prompt: w[promptField],
+            correctAnswer: w[answerField],
+            options: buildOptions(w, pool, answerField),
+        };
+        })
+        .filter(Boolean);
+
     return {
         pool,
-        cards: shuffled.map((w) => ({ ...w, options: buildOptions(w, pool) })), //question cards
+        settings,
+        cards: shuffled,
         index: 0,
         phase: "question",
         selected: null, 
         results: {}, 
-        status: words.length === 0 ? "finished" : "in progress",
+        status: shuffled.length === 0 ? "finished" : "in progress",
     }
 }
 
@@ -26,7 +50,7 @@ export function reducer(state, action) {
                 selected: action.choice,
                 results: {
                 ...state.results,
-                [card.id]: action.choice === card.reading,
+                [card.id]: action.choice === card.correctAnswer,
                 },
             };
         }
@@ -46,11 +70,11 @@ export function reducer(state, action) {
         }
 
         case "restart":
-            return createSession(action.words, action.shuffle);
+            return createSession(action.words, state.settings);
 
         case "retryMissed": {
             const missed = state.cards.filter((c) => state.results[c.id] === false);
-            return createSession(missed, action.shuffle, state.pool);
+            return createSession(missed, state.settings, state.pool);
         }
 
         default:

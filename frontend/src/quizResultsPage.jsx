@@ -1,4 +1,4 @@
-import TermDetails from './components/TermDetails'
+import TermDetails from './TermDetails'
 import './quizPage.css'
 
 export default function QuizResults({score, total, missedCards, onRestart}) {

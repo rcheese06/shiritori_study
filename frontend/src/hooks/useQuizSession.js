@@ -1,12 +1,14 @@
 import { useReducer, useCallback } from "react";
 import { createSession, reducer } from '../utils/quizReducer'
+import { getEnabledTypes } from "../utils/questionTypes";
 
-export function useQuizSession(words) {
+export function useQuizSession(words, settings) {
     const [state, dispatch] = useReducer(reducer, null, () =>
-        createSession(words)
+        createSession(words, getEnabledTypes(settings))
     );
 
     const { cards, index, phase, selected, results, status } = state;
+    console.log(state);
 
     const currentCard = status === "in progress" ? cards[index] : null;
     const isCorrect = currentCard && phase === "answer" ? results[currentCard.id] : null;
@@ -27,7 +29,7 @@ export function useQuizSession(words) {
     const retryMissed = useCallback(
         () => dispatch({ type: "retryMissed" }),
     );
-
+    
     return {
         currentCard, phase, status, selected, isCorrect, position, total, score, missedCards, 
         submit, next, restart, retryMissed,

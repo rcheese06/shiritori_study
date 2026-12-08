@@ -10,5 +10,5 @@ export default function QuizPage() {
     
     const terms = deck.terms ?? [];
 
-    return <Quiz key={deck.id} terms={terms} />;
+    return <Quiz key={deck.id} terms={terms} settings={deck.question_settings}/>;
 }

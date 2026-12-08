@@ -7,13 +7,13 @@ export function shuffle(array) { //randomise cards, and options within cards
     return copy;
 }
 
-export function buildOptions(answer, pool, field, count = 4) { //create multiple options for MCQ
-    const correct = answer[field];
-    //field can be reading or meaning
+export function buildOptions(answer, pool, settings, count = 4) { //create multiple options for MCQ
+    const correct = answer[settings];
+    //settings can be reading or meaning
     //pool contains words from same JLPT level (TO-DO)
     //mix in 3 random words from pool
     const options = shuffle(
-    [...new Set(pool.map((w) => w[field]))].filter((value) => value !== correct && value != null)
+    [...new Set(pool.map((w) => w[settings]))].filter((value) => value !== correct && value != null)
   ).slice(0, count - 1);
   return shuffle([correct, ...options]);
 }

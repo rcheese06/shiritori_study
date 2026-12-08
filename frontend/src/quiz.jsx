@@ -4,11 +4,11 @@ import QuizResults from './quizResultsPage.jsx'
 import QuizProgress from './quizProgress.jsx';
 import './quizPage.css';
 
-export default function Quiz({ terms }) {
-    const quiz = useQuizSession(terms);
+export default function Quiz({ terms, settings }) {
+    const quiz = useQuizSession(terms, settings);
     console.log(quiz);
 
-    if (quiz.isEmpty) return <p>Add some words to this deck first.</p>;
+    if (quiz.total == 0) return <p>Add some words to this deck first.</p>;
     if (quiz.status === "finished") {
         return <QuizResults
                     score={quiz.score}
@@ -31,6 +31,7 @@ export default function Quiz({ terms }) {
                 selected={quiz.selected}
                 isCorrect={quiz.isCorrect}
                 onSelect={quiz.submit}
+                settings={settings}
             />
             {quiz.phase === "answer" && <button onClick={quiz.next}>Next</button>}
 

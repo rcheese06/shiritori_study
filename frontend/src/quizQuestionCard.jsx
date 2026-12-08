@@ -1,9 +1,9 @@
 import {buildOptions} from './utils/quizOptions';
 import './quizPage.css'
 
-export default function QuestionCard({word, options, onSelect}) {
+export default function QuestionCard({word, options, onSelect, settings}) {
 
-    function TypeOption(answer) { //type your own answer
+    function TypeOption() { //type your own answer
         const handleAnswerSubmit = (event) => {
             event.preventDefault();
             const userAnswer = event.target.elements.answerInput.value;
@@ -21,14 +21,11 @@ export default function QuestionCard({word, options, onSelect}) {
         );
     }
 
-    function MCQOptions(answer) { //pick your answer
-        const options = buildOptions(answer);
+    function MCQOptions() { //pick your answer
         return (
-            <div className="mcq-options">
-                {options.map((option, index) => (
-                <button key={index} onClick={() => handleAnswerClick(option)}>
-                    {option}
-                </button>
+            <div>
+                {options.map((opt) => (
+                    <button key={opt} onClick={() => onSelect(opt)}>{opt}</button>
                 ))}
             </div>
         );
@@ -38,7 +35,7 @@ export default function QuestionCard({word, options, onSelect}) {
         <div className="question-card">
             <h3>{word}</h3>
             <div>
-                {options}
+                <MCQOptions/>
             </div>
         </div>
     )

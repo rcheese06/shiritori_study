@@ -3,7 +3,7 @@ import { searchDictionary } from './services/dictAPI.js';
 import KanjiEntry from './dictionaryKanjiEntry.jsx';
 import WordEntry from './dictionaryWordEntry.jsx';
 
-function TermDetails({ word, type }) {
+export default function TermDetails({ word, type }) {
     const [results, setResults] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
