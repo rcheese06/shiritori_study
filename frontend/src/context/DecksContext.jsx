@@ -30,8 +30,15 @@ export function DecksProvider({children}) {
     }, []);  
 
     function updateDeck(saved) {
-        //setDecks(prev => prev.map(d => (d.id === saved.id ? saved : d))); //replace
-        setDecks(prev => prev.map(d => (d.id === saved.id ? { ...d, ...saved } : d))); //merge
+        setDecks(prev => prev.map(d => (
+            d.id === saved.id
+                ? {
+                    ...d,
+                    ...saved,
+                    term_count: saved.term_count ?? saved.terms?.length ?? saved.length ?? d.term_count,
+                }
+                : d
+        )));
     }
 
     async function addDeck(name, type) {
