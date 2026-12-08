@@ -57,8 +57,8 @@ export function DecksProvider({children}) {
         return deck
     }
 
-    async function addWord(id, word) {
-        await deckAPI.addWord(id, word);
+    async function addWord(id, {word, reading, reading_type, meaning}) {
+        await deckAPI.addWord(id, {word, reading, reading_type, meaning});
         return getDeck(id);
     }
 

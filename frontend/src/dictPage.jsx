@@ -10,8 +10,8 @@ export default function DictPage() {
             </header>        
             {/* search bar and search results */}
             <DictSearch
-                renderAction={({ word, type }) => (
-                    <AddToDecks word={word} type={type} />
+                renderAction={({ entry, type }) => (
+                    <AddToDecks entry={entry} type={type} />
                 )}
             />
             {/* add word to deck modal */}

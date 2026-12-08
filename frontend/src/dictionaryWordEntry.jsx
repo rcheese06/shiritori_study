@@ -1,6 +1,11 @@
 import './dictPage.css';
 
 export default function WordEntry({ word, reading, senses = [], renderAction }) {
+    const meaning = senses
+        .flatMap((sense) => sense.glosses ?? [])
+        .map((gloss) => gloss.trim())
+        .find(Boolean) ?? '';
+
     return (
         <div className="dict-entry">
             <div className="dict-heading">
@@ -8,7 +13,10 @@ export default function WordEntry({ word, reading, senses = [], renderAction }) 
                     <h4 className="dict-word">{word}</h4>
                     <p className="dict-reading">{reading?.length ? reading: 'None'}</p>
                 </div>
-                {renderAction?.({ word, type: 'vocab' })}
+                {renderAction?.({
+                    entry: { word, reading, reading_type: 'kana', meaning },
+                    type: 'vocab',
+                })}
             </div>
             
             <ol className="dict-sense">

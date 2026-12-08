@@ -67,18 +67,18 @@ export async function getDeckWords(id) {
     return res.json();
 }
 
-export async function addWord(id, word) {
+export async function addWord(id, { word, reading, reading_type, meaning }) {
     const res = await fetch(`${BASE}/${id}/words`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({word}),
+        body: JSON.stringify({word, reading, reading_type, meaning}),
     });
     if (!res.ok) throw new Error(`Failed to add word (${res.status}).`);
     return res.json();
 }
 
-export async function deleteWord(id, word) {
-    const res = await fetch(`${BASE}/${id}/words`, {
+export async function deleteWord(deck_id, word) {
+    const res = await fetch(`${BASE}/${deck_id}/words`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({word}),

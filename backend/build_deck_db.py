@@ -20,9 +20,21 @@ def build_deck_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             deck_id INTEGER,
             word TEXT NOT NULL,
+            meaning TEXT,
             FOREIGN KEY (deck_id) REFERENCES decks (id) ON DELETE CASCADE,
             UNIQUE (deck_id, word)
         );
+
+        CREATE TABLE IF NOT EXISTS word_reading (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            word_id INTEGER NOT NULL,
+            reading TEXT NOT NULL,
+            reading_type TEXT NOT NULL,  --hira/kana differentiation for on/kun
+            FOREIGN KEY (word_id) REFERENCES deck_words (id) ON DELETE CASCADE,
+            UNIQUE(word_id, reading)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_reading_word ON word_reading (word_id);
     """)
 
 if __name__ == "__main__":

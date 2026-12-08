@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDecks, useCurrentDeck } from './hooks/useDecks.js';
 import './dictPage.css';
 
-export default function AddToCurrentDeck({ word }) {
+export default function AddToCurrentDeck({ word, reading, reading_type, meaning }) {
     const { deck, loading, error } = useCurrentDeck();
     const { addWord } = useDecks();
     const [isSaving, setIsSaving] = useState(false);
@@ -12,7 +12,7 @@ export default function AddToCurrentDeck({ word }) {
 
     async function addWordToDeck() {
         try{
-            await addWord(deck.id, word);
+            await addWord(deck.id, {word, reading, reading_type, meaning});
             console.log(`added ${word} to deck ${deck.id}`);
         } catch (err) {
             setSaveError(err instanceof Error ? err.message : 'Could not add the term to this deck.');

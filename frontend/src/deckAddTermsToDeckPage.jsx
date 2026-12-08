@@ -27,7 +27,6 @@ export default function EditDeck() {
         try{
             await deleteWord(deck.id, word);
             console.log(`deleted ${word} from deck ${deck.id}`);
-            //remove frontend entry
             return true;
         } catch (err) {
             return false;
@@ -48,8 +47,6 @@ export default function EditDeck() {
                     <p>{deck.length} {deck.length === 1 ? 'term' : 'terms'} added</p>
                 </div>
                 <div className="button-pair">
-                    {/*<button className="primary-button" type="submit">Save Changes</button>
-                    <button className="secondary-button" type="reset">Discard Changes</button>*/}
                 </div>
             </div>
 
@@ -58,8 +55,13 @@ export default function EditDeck() {
                 {/* add new terms */}
                 <DictSearch
                     fixedWordType={deck.type}
-                    renderAction={({ word }) => (
-                        <AddToCurrentDeck word={word} />
+                    renderAction={({ entry }) => (
+                        <AddToCurrentDeck 
+                            word={entry.word}
+                            reading={entry.reading}
+                            reading_type={entry.reading_type}
+                            meaning={entry.meaning}
+                        />
                     )}
                 />
                

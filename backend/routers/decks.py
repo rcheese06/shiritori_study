@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field
 from typing import Optional
 import json
 
+from lookup import kanji_info, word_info
+
 DB_PATH = Path(__file__).resolve().parent.parent / "decks.db"
 
 router = APIRouter()
@@ -24,6 +26,16 @@ class DeckEditInput(BaseModel):
     name: Optional[str] = Field(default=None, min_length=1, max_length=100)
     question_settings: Optional[QuestionSettingsInput] = None
     session_size: Optional[int] = Field(default=None, ge=5, le=200)
+
+class WordReadingInput(BaseModel):
+    reading: str
+    reading_type: str
+
+class WordInfoInput(BaseModel):
+    word: str
+    reading: str | list[WordReadingInput] | None = None
+    reading_type: str | None = None
+    meaning: str | None = None
 
 class WordInput(BaseModel):
     word: str
@@ -72,6 +84,28 @@ def list_decks():
         ).fetchall()
         return [dict(row) for row in rows]
 
+def primary_by_type(word_readings):
+    primary = {}
+    for r in word_readings:
+        primary.setdefault(r["reading_type"], r["reading"])
+    return primary
+
+def normalize_readings(item):
+    if isinstance(item.reading, str):
+        if item.reading_type is None:
+            raise HTTPException(status_code=422, detail="A reading type is required")
+        readings = [WordReadingInput(reading=item.reading, reading_type=item.reading_type)]
+    else:
+        readings = item.reading
+ 
+    if not readings:
+        raise HTTPException(status_code=422, detail="At least one reading is required")
+
+    return [
+        {"reading": reading.reading, "reading_type": reading.reading_type}
+        for reading in readings
+    ]
+
 @router.get("/deck/{deck_id}")
 def get_deck(deck_id: int):
     with closing(connect_db()) as con:
@@ -82,9 +116,37 @@ def get_deck(deck_id: int):
             raise HTTPException(status_code=404, detail="Deck not found")
 
         terms = con.execute(
-            "SELECT id, deck_id, word FROM deck_words WHERE deck_id = ? ORDER BY id",
+            "SELECT id, deck_id, word, meaning FROM deck_words WHERE deck_id = ? ORDER BY id",
             (deck_id,),
         ).fetchall()
+
+        readings = con.execute(
+            """
+            SELECT r.word_id, r.reading, r.reading_type
+            FROM word_reading r
+            JOIN deck_words w ON w.id = r.word_id
+            WHERE w.deck_id = ?
+            ORDER BY r.id
+            """,
+            (deck_id,),
+        ).fetchall()
+        readings_by_word = {}
+        for r in readings:
+            readings_by_word.setdefault(r["word_id"], []).append(
+                {"reading": r["reading"], "reading_type": r["reading_type"]}
+            )
+    term_list = []
+    for t in terms:
+        word_readings = readings_by_word.get(t["id"], [])
+        term_list.append({
+            "id": t["id"],
+            "deck_id": t["deck_id"],
+            "word": t["word"],
+            "meaning": t["meaning"],
+            "reading": primary_by_type(word_readings), 
+            "all_readings": word_readings,
+            
+        })
         
     return {
         "id": deck_id,
@@ -92,7 +154,7 @@ def get_deck(deck_id: int):
         "type": deck["type"],
         "question_settings": load_question_settings(deck["question_settings"]),
         "session_size": deck["session_size"],
-        "terms": [{"id": t["id"], "deck_id": t["deck_id"], "word": t["word"]} for t in terms],
+        "terms": term_list,
         "length": len(terms),
     }
 
@@ -146,43 +208,48 @@ def edit_deck(deck_id: int, item: DeckEditInput):
     
 
 @router.post("/deck/{deck_id}/words")
-def add_word(deck_id: int, item: WordInput):
+def add_word(deck_id: int, item: WordInfoInput):
+    word_readings = normalize_readings(item)
+
     with closing(connect_db()) as con:
         deck = con.execute(
-            "SELECT id FROM decks WHERE id = ?", (deck_id,)
+            "SELECT id, type FROM decks WHERE id = ?", (deck_id,)
         ).fetchone()
         if deck is None:
             raise HTTPException(status_code=404, detail="Deck not found")
 
         try:
             with con:
-                con.execute(
-                    "INSERT INTO deck_words (deck_id, word) VALUES (?, ?)",
-                    (deck_id, item.word),
+                cur = con.execute(
+                    """
+                    INSERT INTO deck_words (deck_id, word, meaning)
+                    VALUES (?, ?, ?)
+                    """,
+                    (deck_id, item.word, item.meaning),
+                )
+                word_id = cur.lastrowid
+                con.executemany(
+                    """
+                    INSERT INTO word_reading (word_id, reading, reading_type)
+                    VALUES (?, ?, ?)
+                    """,
+                    [
+                        (word_id, reading["reading"], reading["reading_type"])
+                        for reading in word_readings
+                    ],
                 )
         except sqlite3.IntegrityError as e:
             if "UNIQUE" in str(e):
                 raise HTTPException(status_code=409, detail="This word is already in this deck")
             raise HTTPException(status_code=400, detail=f"Could not add word: {e}")
 
-    return {"deck_id": deck_id, "word": item.word}
-
-
-#@router.get("/deck/{deck_id}/words")
-#def get_deck_words(deck_id: int):
-#    with closing(connect_db()) as con:
-#        deck = con.execute(
-#            "SELECT id FROM decks WHERE id = ?", (deck_id,)
-#        ).fetchone()
-#        if deck is None:
-#            raise HTTPException(status_code=404, detail="Deck not found")
-#
-#        rows = con.execute(
-#            "SELECT id, deck_id, word FROM deck_words WHERE deck_id = ? ORDER BY word",
-#            (deck_id,),
-#        ).fetchall()
-#        return [{"id": row["id"], "deck_id": row["deck_id"], "word": row["word"]} for row in rows]
-
+    return {
+        "deck_id": deck_id,
+        "word": item.word,
+        "reading": primary_by_type(word_readings),
+        "all_readings": word_readings,
+        "meaning": item.meaning,
+    }
 
 @router.delete("/deck/{deck_id}/words")
 def delete_word(deck_id: int, item: WordInput):

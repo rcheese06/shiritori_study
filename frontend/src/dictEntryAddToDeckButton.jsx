@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDecks } from './hooks/useDecks.js';
 import './dictPage.css';
 
-export default function AddToDecks({ word, type, modal }) {
+export default function AddToDecks({ entry, type, modal }) {
     const { decks, loading, error, addWord } = useDecks();
     const [isModalOpen, setIsModalOpen] = useState(modal);
     const [selectedDeckIds, setSelectedDeckIds] = useState([]);
@@ -17,14 +17,15 @@ export default function AddToDecks({ word, type, modal }) {
         ));
     }
 
-    async function addWordToSelectedDecks() {
+    async function addWordToSelectedDecks(event) {
+        event.preventDefault();
         if (selectedDeckIds.length === 0 || isSaving) return;
 
         setIsSaving(true);
         setSaveError('');
 
         const results = await Promise.allSettled(
-            selectedDeckIds.map((deckId) => addWord(deckId, word))
+            selectedDeckIds.map((deckId) => addWord(deckId, entry))
         );
         const failedDeckIds = selectedDeckIds.filter(
             (_, index) => results[index].status === 'rejected'
@@ -80,7 +81,7 @@ export default function AddToDecks({ word, type, modal }) {
                                 {decks.length === 0 && !error && <p>You have no decks yet.</p>}
                                 <ul className="list-of-decks">
                                     {decks
-                                    .filter((deck) => deck.type == type)
+                                    .filter((deck) => deck.type === type)
                                     .map((deck) => (
                                         <li key={deck.id}>
                                             <label>
