@@ -1,4 +1,5 @@
-import QuizCard from './quizCard.jsx';
+import { useNavigate } from 'react-router-dom';
+import QuizCard from './quizcard.jsx';
 import { useQuizSession } from './hooks/useQuizSession'
 import QuizResults from './quizResultsPage.jsx'
 import QuizProgress from './quizProgress.jsx';
@@ -7,6 +8,11 @@ import './quizPage.css';
 export default function Quiz({ terms, settings }) {
     const quiz = useQuizSession(terms, settings);
     console.log(quiz);
+    const navigate = useNavigate();
+
+    function onBack() {
+        navigate(`/study`);
+    }
 
     if (quiz.total == 0) return <p>Add some words to this deck first.</p>;
     if (quiz.status === "finished") {
@@ -20,6 +26,7 @@ export default function Quiz({ terms, settings }) {
     
     return (
         <main className="quiz-page">
+            <button className="icon-button" onClick={onBack}><i className="bi bi-arrow-left"></i></button>
             <QuizProgress 
                 position={quiz.position}
                 total={quiz.total}
@@ -33,7 +40,7 @@ export default function Quiz({ terms, settings }) {
                 onSelect={quiz.submit}
                 settings={settings}
             />
-            {quiz.phase === "answer" && <button onClick={quiz.next}>Next</button>}
+            {quiz.phase === "answer" && <button className="primary-button" onClick={quiz.next}>Next</button>}
 
         </main>
     );

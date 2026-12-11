@@ -23,9 +23,9 @@ export default function QuestionCard({word, options, onSelect, settings}) {
 
     function MCQOptions() { //pick your answer
         return (
-            <div>
+            <div className="question-options">
                 {options.map((opt) => (
-                    <button key={opt} onClick={() => onSelect(opt)}>{opt}</button>
+                    <button className="question-options-button" key={opt} onClick={() => onSelect(opt)}>{opt}</button>
                 ))}
             </div>
         );
@@ -34,7 +34,7 @@ export default function QuestionCard({word, options, onSelect, settings}) {
     return (
         <div className="question-card">
             <h3>{word}</h3>
-            <div>
+            <div className="question-options-wrapper">
                 <MCQOptions/>
             </div>
         </div>
